@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programmes | Gokhale Institute of Public Affairs</title>
+  <meta name="description" content="Search and filter all talks and programmes held at the Gokhale Institute of Public Affairs.">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/gipa.js" defer></script>
+  <script src="js/programmes.js" defer></script>
+</head>
+<body data-page="programmes" class="has-wm">
+<div class="page-hero"><div class="container">
+  <h1>Programmes</h1>
+  <p>Every lecture, concert and discourse at GIPA, listed day by day. Search by title, speaker or sponsor in Kannada or English, or narrow the list with the filters. Admission is free. The venue is the D.V.G. Sabhangana unless a programme says otherwise.</p>
+  <form class="hero-search" role="search" aria-label="Search programmes" onsubmit="return false">
+    <label class="visually-hidden" for="f-q">Search programmes</label>
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="f-q" type="search" placeholder="Search title, speaker or sponsor" autocomplete="off">
+  </form>
+</div></div>
+<main class="container">
+
+  <div class="archive">
+    <aside aria-label="Filters">
+      <button type="button" class="btn ghost filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters-panel">Filters</button>
+      <div class="filters-panel" id="filters-panel">
+        <h2>Filter by</h2>
+        <form class="filters" id="filters" onsubmit="return false" aria-label="Filter programmes">
+          <div class="field"><label for="f-year">Year</label><select id="f-year"><option value="">All years</option></select></div>
+          <div class="field"><label for="f-month">Month</label><select id="f-month"><option value="">All months</option></select></div>
+          <div class="field full"><label for="f-cat">Type</label><select id="f-cat"><option value="">All types</option></select></div>
+          <div class="field full"><label for="f-spk">Speaker</label><select id="f-spk"><option value="">All speakers</option></select></div>
+          <div class="field full"><label for="f-org">Sponsor or endowment</label><select id="f-org"><option value="">All sponsors and endowments</option></select></div>
+          <div class="field full"><label for="f-order">Order</label>
+            <select id="f-order"><option value="asc">Earliest first</option><option value="desc">Latest first</option></select></div>
+        </form>
+      </div>
+    </aside>
+
+    <section aria-label="Results">
+      <div class="chips" id="series-chips" aria-label="Talk series"></div>
+      <div class="result-bar">
+        <span class="count" id="count" aria-live="polite">Loading&hellip;</span>
+        <button type="button" class="btn ghost small" id="f-clear" hidden>Clear all filters</button>
+      </div>
+      <div class="tags" id="active-filters"></div>
+      <div id="results"></div>
+      <div class="more" id="more" hidden><button type="button" class="btn ghost">Show more</button></div>
+    </section>
+  </div>
+
+</main>
+</body>
+</html>

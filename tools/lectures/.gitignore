@@ -1,0 +1,4 @@
+.venv/
+.update.lock
+__pycache__/
+out/daily.log

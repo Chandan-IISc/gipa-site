@@ -1,0 +1,68 @@
+# FOR LATER: only needed if the site is published on GitHub Pages.
+# Copy this file to .github/workflows/refresh-lectures.yml in the repository, and in the repository open
+# Settings > Actions > General > Workflow permissions and choose "Read and write permissions".
+# Keep tools/lectures/ in the repository (the daily job reads and updates its data/ folder).
+#
+# Keeps the Lecture Library up to date with no one lifting a finger.
+#
+# Every morning GitHub starts a small computer, reads the GIPA Live Events channel with yt-dlp,
+# sorts any new videos into the library (tools/fetch_channel.sh), and commits the result. GitHub Pages
+# then publishes it. Start it by hand any time: Actions tab > "Refresh lecture library" > Run workflow.
+#
+# It commits when videos were added or removed, and once a week (Mondays) to refresh view counts,
+# so the repository stays busy enough for GitHub to keep the schedule alive.
+name: Refresh lecture library
+
+on:
+  schedule:
+    - cron: "40 1 * * *"      # 01:40 UTC, which is 07:10 in India
+  workflow_dispatch:
+
+permissions:
+  contents: write              # lets the job commit the refreshed index
+
+concurrency:
+  group: refresh-lectures
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # YouTube changes often and yt-dlp follows, so take the newest release on every run.
+      - name: Install yt-dlp
+        run: python -m pip install --quiet --upgrade yt-dlp
+
+      - name: Read the channel and rebuild the index
+        id: refresh
+        run: bash tools/lectures/fetch_channel.sh
+
+      - name: Commit and publish
+        env:
+          NEW: ${{ steps.refresh.outputs.new }}
+          REMOVED: ${{ steps.refresh.outputs.removed }}
+          TOTAL: ${{ steps.refresh.outputs.total }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "${NEW:-0}" = "0" ] && [ "${REMOVED:-0}" = "0" ] \
+             && [ "$(date -u +%u)" != "1" ] && [ "$EVENT" != "workflow_dispatch" ]; then
+            echo "No new videos today and it is not Monday: nothing to publish."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data tools/lectures
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "Lecture library: ${NEW:-0} new, ${REMOVED:-0} removed, ${TOTAL:-?} videos in total"
+          git pull --rebase --autostash
+          git push

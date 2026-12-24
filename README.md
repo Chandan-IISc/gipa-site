@@ -1,0 +1,196 @@
+# GIPA website (local build)
+
+Plain HTML, CSS and JavaScript. No build step, no database.
+
+## Run it
+
+```bash
+cd gipa-site
+python3 serve.py          # then open http://localhost:8000
+```
+
+Use the server rather than double-clicking the HTML files: Home, Programmes and Calendar read
+`data/events.json` and `data/kaggas.json`, and browsers block that for `file://` pages.
+
+## Pages
+
+Page text is taken word for word from `GIPA Website.docx` (the latest copy is in `_source/v2/`, with its PDF export; the first copy is in `_source/`). Nothing on the content pages is re-worded (three typos in the document were corrected on the site at your request: "or simply. DVG", "propert," and the italic in "Vedas"): the only text not from the document is menu, button, filter and tab labels. If the document changes, change the same sentence in the page.
+
+| Menu item | File | Notes |
+|---|---|---|
+| Home | `index.html` | Introduction, **Programme of the day** (today's programmes, or the next day that has any), **Kagga of the day**, links into the site |
+| About > Background | `background.html` | History as a timeline, founding members, objectives, premises. Contents list on the left |
+| About > The Founder | `founder.html` | D. V. Gundappa: portrait, two photographs, positions held, books, and at the end ten pictorial slides (family, handwriting, the last day and so on) |
+| About > Council of Management | `council.html` | Present members and short profiles. Each member's name in the list is a link to the profile below it (`#v-nagaraj`, `#b-s-ramu` and so on; a new member needs an `id` on the profile and a link in the list) |
+| Activities | `activities.html` | Five tabs: Programmes, Study Circle, Library, Reading Room, The DVG Smaraka Puraskara. Address ends `#programmes`, `#study-circle`, `#library`, `#reading-room`, `#puraskara` |
+| **Programmes** | `programmes.html` | Every programme of the half-year with search and filters (year, month, type, speaker, sponsor or endowment, talk series). Filters are kept in the address bar so a filtered list can be shared |
+| **Calendar** | `events.html` | Monthly calendar and a panel with the programmes of the selected day. Opens on the next month that has programmes if the current month has none |
+| Resources | `resources.html` | Four tabs: YouTube Channel, Archives, E-books, Gallery (`#youtube`, `#archives`, `#ebooks`, `#gallery`). The YouTube Channel tab holds the **Lecture library** (below), where the document says "[Include the lecture library here]". The Gallery has four groups: D. V. Gundappa, The Institute, Major Events, Speakers |
+| Resources > Journal archive | `archive.html` | *Public Affairs*, 1949 to 1982, every issue: Volumes (year > issue > articles), Articles A to Z, Authors, Notes and Search. See "Journal archive" below |
+| Contact Us | `contact.html` | Address, phone, e-mail, map link |
+| Support Us | `support.html` | Bank details and the 80G note |
+
+Menu, top bar, breadcrumbs, the "On this page" contents list and the footer are written by `js/site.js` (the `NAV`
+list at the top defines the menu). Breadcrumbs: a page that is the whole of its menu group (Resources, Activities) shows
+just "Home / Resources"; a page below a group shows "Home / Resources / Journal archive", and the group's name is a link
+when the group has a page of its own (About opens its first page, Background, and on the Background page itself it is plain text). A page only needs `<body data-page="..." class="has-wm">`, a `page-hero` band and its
+content. The contents list is built from the `h2` headings inside `.reading-layout .prose`, and is left out when a
+page has fewer than three.
+
+## Look and feel
+
+* **Theme: maroon and ivory.** Ivory paper (`--ivory`), deep maroon for headings, buttons, links, top bar and footer
+  (`--maroon`, `--maroon-deep`), a muted gold (`--gold`) used only for thin rules. All colours are variables at the top of
+  `css/style.css`. Each programme type has its own colour (`.cat-Lecture`, `.cat-Discourse` ... with `--cat` and
+  `--cat-soft`), used on the calendar dots and the badges.
+* **Watermark.** `images/new/gipa-sketch.webp` (the pencil sketch of the Institute, tinted maroon, transparent) sits
+  behind the text of every page that has `class="has-wm"` on `<body>`: a fixed, faint layer (`body.has-wm::before`,
+  `opacity` about 0.085). Raise or lower that opacity if it is too strong or too weak on a given screen. The home page
+  header uses a stronger copy of the same sketch. `images/new/dvg-sketch.webp` is the stamp-style portrait used on
+  Home and the Founder page.
+* **Fonts** (self-hosted in `fonts/`, declared in `css/fonts.css`, so the site works offline): Laila for headings,
+  Mukta for text, Noto Serif / Noto Sans Kannada picked automatically for Kannada. The base size is `html { font-size }`
+  (everything else is in `rem`). Do not add letter-spacing or upper-case to anything that can contain Kannada.
+* **Tabs** (`js/tabs.js`): any block marked `data-tabs`; the active tab is kept in the address (`#study-circle`) and
+  the arrow keys move between tabs.
+* **YouTube** is contacted only when a visitor chooses a lecture to watch (privacy-friendly `youtube-nocookie` embed). The Lecture library shows no YouTube thumbnails, so simply opening the page sends nothing to YouTube.
+* Photographs of D. V. Gundappa carry the credit "© K. G. Somsekhar" as printed on the originals.
+
+## Photographs
+
+* The folder `Major Events and Speakers` (46 files, kept untouched in `_source/major-events/`) was resized to web size:
+  `images/events/NAME.webp` (large, 1600 px wide, shown when a photograph is clicked) and `NAME-t.webp` (thumbnail).
+  The ten numbered files (`1.jpg` to `10.jpg`) are Kannada slides with their own captions; they are in `images/founder/slide-NN.webp`.
+* The caption of every photograph is its file name, as supplied. The sketch of the Institute and the portrait sketch are in `images/new/`.
+* Where they appear: Home (four picture tiles), Background (the building, under The Premises), Activities (full hall and crowd
+  in Programmes, DVG Smaraka Bhavana in Study Circle, DVG Memorabilia in Library), Founder (slides), Contact (the building)
+  and the Gallery (all of them, with Back and Next arrows in the enlarged view).
+* To add a photograph to the Gallery: make a large and a thumbnail copy, then copy one `<figure>` block in the matching group of
+  `resources.html` and change the file names and caption. The page `js/gallery.js` needs no change.
+
+## Journal archive (`archive.html`)
+
+The old site's journal pages (`volumes.php`, `articles.php`, `authors.php`, `notes.php`, `search.php`) were copied, not linked:
+216 issues of *Public Affairs* (1949 to 1982), their lists of articles, notes and authors, and the scans themselves.
+`js/archive.js` is the whole interface; the views are chosen by the address after `#` (`#volumes/1954/March-April`,
+`#articles/B`, `#authors/id/1001`, `#search?w=swaraj*&m=any`), so every view can be bookmarked or shared.
+
+* **Scans.** The original files were DjVu (a format browsers cannot open). Each issue was converted to a PDF
+  (`archive/<year>/<Month>.pdf`) that opens in any browser and in which the printed pages are crisp black on white; the cover
+  and the pages with photographs keep their picture (grey). A cover picture sits beside each PDF (`<Month>.webp`).
+  The original DjVu files are kept, unpublished, in `_source/archive-djvu/`.
+* **Text.** Every PDF carries an invisible text layer (so the browser's own find works inside it). It comes from the OCR text in
+  the DjVu files; pages with none (all of 1967 and 1969, part of 1970) were read again with the macOS text recogniser.
+  The OCR is machine-made, so some words are misread.
+* **Data** is in `data/archive/`: `archive.json` (issues, authors, articles with start page and a note flag), `idx/` (a word index,
+  split by the first two letters so a search fetches only what it needs), `text/` (page text, used for the snippets in results).
+  These were built from the old site's lists (`volumes.php`, the 20 year pages, the issue pages, `articles.php`, `authors.php`,
+  `notes.php`, A to Z) and the scans by the scripts in `tools/archive-build/` (see the README.txt there).
+* **Search.** Title and Author match anywhere in the title or name; Words searches the text of every page (all or any of the
+  words; end a word with `*` for longer forms); From and To limit the years. Very common words are ignored.
+* **Notes** are the 1,946 articles the old site listed under Notes; every one of them is also an article.
+* **1952 and 1966** appear in the old site's list of years but have no issues behind them there, so they are not shown.
+* **Size.** The PDFs are about 350 MB in all. If the site is ever put on a host with a small quota, the PDFs are the part to move.
+
+## Lecture library (Resources > YouTube Channel)
+
+The library of the GIPA Live Events channel sits on the YouTube Channel tab of `resources.html`, under the text from the document.
+It lists every lecture on the channel, and a lecture is watched on the page itself.
+
+* **What the visitor sees.** A "Latest lectures" box (the six newest videos), the totals, a search box, and filters: topic area,
+  speaker, kavi or author, text (kavya), theme, format and year. Results can be shown as series or as individual lectures,
+  and sorted (newest upload first by default). Search understands Kannada and Roman spelling ("ಕುವೆಂಪು" finds "Kuvempu").
+  A filtered view has its own address (`resources.html?q=Kuvempu#youtube`) that can be shared.
+* **Watching.** Choosing a title or the round play button opens the lecture in a player over the page. A series shows its list of
+  lectures in the player, and a click on one switches to it. Esc or Close shuts the player. "Watch on YouTube" opens the
+  video there; a few videos (such as the 2019 inauguration) do not allow playing on other sites, and that link is the way to see them.
+* **Files.** `js/lectures.js` (page), the "Lecture library" block at the end of `css/style.css`, and
+  `data/lectures/lectures-data.json` (the index, 0.9 MB, loaded only when the YouTube Channel tab is showing).
+* **Daily update, with nobody involved.** `python3 serve.py` keeps the index fresh by itself: once the file is more than 20 hours old,
+  it runs `tools/lectures/update.sh` in the background, which reads the channel, sorts any new videos into the library and
+  rewrites the index (a few minutes; the page keeps working meanwhile). If that fails, for example without internet, it tries
+  again three hours later. The log is `tools/lectures/out/daily.log`; start the server with `--no-refresh` to switch this off.
+  To update at once, run `bash tools/lectures/update.sh`. The first run makes its own copy of yt-dlp in `tools/lectures/.venv`.
+* **If the site is published elsewhere.** The refresh is the one command above, so schedule it where the site lives (cron on a server,
+  for example). For GitHub Pages, `tools/lectures/github-workflow.yml` is a ready-made daily job: copy it to
+  `.github/workflows/refresh-lectures.yml`, and keep `tools/lectures/` in the repository.
+* **How the sorting works, and fixing a wrong tag.** Speaker, series, topic and author tags are worked out from the video titles,
+  playlists and descriptions by rules (`tools/lectures/taxonomy.py`, `speakers.py`; see `tools/lectures/README.md`). Titles that the channel spells differently from day to day are
+  folded into one series (`out/merged_spellings.txt`). What the last update added is in `out/new_videos.txt`, and `out/update_log.txt`
+  has one line per update. Reports `out/unclassified.txt` and `out/speakers.txt` show what the rules could not place.
+* **Raw data.** `tools/lectures/data/` holds what was read from YouTube (about 4 MB); the index is rebuilt from it with
+  `python3 tools/lectures/build_index.py` without touching the network.
+
+## E-books (Resources > E-books)
+
+The E-books tab lists the 57 titles of D. V. Gundappa on Google Play Books, each linking to its page there.
+Hovering over a title (or tabbing to it) shows a card with the English title, the description that Google Play Books gives for
+that book, the author and the month of publication. Pressing Esc closes the card. On a phone or tablet there is no hover, so each title has
+a small "i" button that opens the same description under the title. A long description is cut at nine lines in the card;
+the full text is on Google Play.
+
+* **Files.** `js/ebooks.js` (the card), the "E-books" block at the end of `css/style.css`, and `data/ebooks.json` (loaded the first time a title is hovered).
+* **Descriptions.** They are the publisher's own text from Google Play, copied as they are, in Kannada. Five books have no description there
+  (*Munnudigalu 1* and *2*, *Marulamuniyana Kagga*, *Bidi Barahagalu*, and the biography of the coronation of George V); their card gives the title,
+  author and date, and says that Google Play has no description and that a free sample can be read there. Nothing was written to fill the gap.
+* **Adding or changing a book.** Add the `<li><a href="https://play.google.com/store/books/details?id=...">` line to the E-books list in `resources.html`,
+  then run `python3 -I tools/ebooks/fetch_descriptions.py` (about a minute; it asks Google Play once per book, a second apart, sending only the book id).
+  Books already fetched are kept; `--all` fetches every book again, which picks up descriptions Google Play adds later.
+
+## Adding programmes
+
+Everything on Programmes, Calendar and the Home panel comes from **`data/events.json`**. Add an object to the
+`events` list and refresh the browser:
+
+```json
+{
+  "id": "2027-07-05-1",
+  "date": "2027-07-05",
+  "start": "18:00",
+  "end": "19:30",
+  "time_label": "",
+  "title": "Title of the talk",
+  "category": "Discourse",
+  "series": "",
+  "series_part": null,
+  "day": null,
+  "days": null,
+  "speakers": [
+    { "name": "Speaker name", "role": "ಉಪನ್ಯಾಸ", "info": "designation or place" }
+  ],
+  "organiser": "Sponsor or endowment text",
+  "venue": "",
+  "notes": ""
+}
+```
+
+* `date` is `YYYY-MM-DD`. `start` / `end` are 24-hour `HH:MM` (leave `end` empty if unknown). If `start` is empty,
+  `time_label` is shown as written.
+* `category`: `Lecture`, `Discourse`, `Music`, `Dance`, `Harikathe`, `Gamaka`, `Avadhana`, or any new word (it appears
+  in the Type filter automatically; add a label and colour in `CATEGORIES` in `js/gipa.js` and `.cat-...` in the CSS).
+* A programme that runs over several days is entered **once per day**, with `day` (1, 2 ...) and `days` (the total).
+  The card then shows "Day 2 of 4".
+* `series` + `series_part`: for numbered series. The Programmes page lists each series as a quick filter.
+* `venue`: leave empty to use `meta.default_venue` (D.V.G. Sabhangana).
+* Two programmes on the same day are fine; give them ids ending `-1`, `-2`.
+* The `||` in names such as `ಡಾ||` is typed as two plain bars on purpose, to match the printed programme.
+
+`data/events.json` holds the **172 programme entries of January to June 2027** (55 numbered items in the printed
+booklet, with multi-day items spread over their days), typed in from `_source/GIPA-January to June 2027 Programmes.pdf`.
+The booklet itself is offered for download from the Activities page (`files/GIPA-Programmes-Jan-Jun-2027.pdf`); when a
+new half-year booklet arrives, replace that file and the data.
+
+## Kagga of the day
+
+`data/kaggas.json` has `book`, `author` and a list of `verses` (`{ "text": "line 1 |\nline 2 ||\n..." }`). The verse shown
+depends on the date, so everyone sees the same one on a given day; "Another verse" shows the next. It holds only ten
+verses at present (the ones found on the old site). Add more verses to the list and they join the rotation.
+
+## Folders
+
+* `css/`, `js/`, `fonts/`, `images/`, `files/`, `data/` as named.
+* `_source/` the files supplied for this rebuild (Word document, programme booklet PDF, sketches, photographs).
+* `_archive/` pages and data from the earlier versions that the new menu no longer uses (Sponsored Events, Foundations
+  of Indian Culture, Monthly Journals, E-books, Gallery, and the 2019 sample programmes). Nothing links to them.
+* `tools/import_prog_html.py` converted the old site's 2019 programme page; kept as a reference for the data format.
+* `tools/archive-build/` scripts that built the Journal archive. `tools/lectures/` the scripts, raw data and reports behind the Lecture library. `tools/ebooks/` the script that reads the e-book descriptions from Google Play.

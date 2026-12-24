@@ -1,0 +1,10 @@
+# Not part of the published site
+.DS_Store
+_source/
+_archive/
+*.zip
+*.log
+__pycache__/
+.venv/
+# One-off build scripts that contain this computer's folder paths
+tools/archive-build/
