@@ -137,6 +137,18 @@ the full text is on Google Play.
   then run `python3 -I tools/ebooks/fetch_descriptions.py` (about a minute; it asks Google Play once per book, a second apart, sending only the book id).
   Books already fetched are kept; `--all` fetches every book again, which picks up descriptions Google Play adds later.
 
+## Review copy on GitHub Pages
+
+The site is published for review at https://chandan-iisc.github.io/gipa-site/ (public repository `Chandan-IISc/gipa-site`, branch `main`).
+`.gitignore` keeps `_source/`, `_archive/`, zip files and `tools/archive-build/` out of it. The site uses only relative links, so it works under that sub-folder.
+To publish a change, from this folder (the page is rebuilt a minute or two after the push):
+
+```
+git add -A && git commit -m "what changed" && git -c credential.helper= -c credential.helper='!gh auth git-credential' push
+```
+
+The daily lecture refresh runs only with `python3 serve.py`; the published copy shows the lectures as of the last push (`tools/lectures/github-workflow.yml` is the template for a daily GitHub job).
+
 ## Adding programmes
 
 Everything on Programmes, Calendar and the Home panel comes from **`data/events.json`**. Add an object to the
