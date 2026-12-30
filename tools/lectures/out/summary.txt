@@ -1,10 +1,10 @@
 Categories (videos)
-  486  Sanskrit Sahitya
+  487  Sanskrit Sahitya
            167  Mahakavya
            107  Drama (Nataka)
             93  Kavya, Champu & Prose
+            36  Sanskrit Literature (general)
             35  Muktaka & Subhashita
-            35  Sanskrit Literature (general)
             32  Katha & Story Literature
             16  Khandakavya & Sandesha Kavya
              1  Commentators & Scholars

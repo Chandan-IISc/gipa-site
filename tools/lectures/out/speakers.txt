@@ -1,7 +1,7 @@
 # canonical speaker  <-  raw spellings   (videos)
  1636  Shatavadhani Dr. R. Ganesh   <-  Shatavadhani Dr R. Ganesh x1058 | Shatavadhani Dr R Ganesh x532 | Shatavadhani Dr. R. Ganesh x138 | Shatavadhani Dr. R Ganesh x111 | Shatavadhani Dr. R Ganeh x4 | Dr R. Ganesh x2 | Dr. R. Ganesh x2 | Vidwan Shatavadhani Dr R Ganesh x2 | Dr. R. ganesh x1 | SHatavadhani Dr R Ganesh x1 | Shatavadhani Dr R Ganesgh x1 | Shatavadhani Dr R ganesh x1 | Shatavadhani Dr. r. Ganesh x1 | Shatavadhani dr R Ganesh x1
   999  Vidwan Ganeshabhatta Hobli   <-  Vidwan Ganeshabhatta Hobli x769 | Vidwan Ganesha Bhatta Hobli x288 | Vidwan Ganesha Bhat Hobli x14 | Vidwan Ganesha BHatta Hobli x7 | Vidwan Ganeshabhat Hobli x3 | Vidwan Ganeshabhata Hobli x2 | Vidwan ganesha Bhatta Hobli x2 | Vidwan Ganehsabhatta Hobli x1 | Vidwan Ganeshbhatta Hobli x1 | Vidwan ganeshabhatta Hobli x1
-  303  Dr. S. Ranganath   <-  Dr. S. Ranganath x192 | Dr S Ranganath x129 | Dr S. Ranganath x24 | Dr S Ranganatha x4 | Dr. S Ranganath x2 | Dr. S. Ranaganath x2 | Mahamahopadhyaya Dr S. Ranganath x1
+  303  Dr. S. Ranganath   <-  Dr. S. Ranganath x192 | Dr S Ranganath x130 | Dr S. Ranganath x24 | Dr S Ranganatha x4 | Dr. S Ranganath x2 | Dr. S. Ranaganath x2 | Mahamahopadhyaya Dr S. Ranganath x1
   255  Dr. Gururaja Karjagi   <-  Dr. Gururaja Karjagi x195 | Dr Gururaja Karajagi x44 | Dr. Gururaja Karajagi x31 | DR. Gururaja Karajagi x1 | Dr R Gururaja Karajagi x1 | Dr. Gururraja Karajagi x1 | Gururaja Karajagi x1
   222  Vidyavachaspati Bannanje Govindacharya   <-  Vidyavachaspati Bannanje Govindacharya x228 | Vidyavachaspati Bannanje Govidacharya x1 | Vidyavachaspati Bannanje Govindachaya x1
   178  Pandit Jayatheertacharya Malagi   <-  Pandit Jayatheertacharya Malagi x183
@@ -10,7 +10,7 @@
    95  Dr. Jyothi Shankar   <-  Dr Jyothi Shankar x91 | Dr Jyoti Shankar x8 | Dr. Jyothi Shankar x6 | Dr Jyorhi Shankar x4 | Dr Jyothi SHankar x4
    89  Paramapoojya Sri Paramananda Bharathi Swamiji   <-  Paramapoojya Sri Paramananda Bharathi Swamiji x54 | Paramapoojya Sri Paramananda Bharati Swamiji x36 | Paramapoojya Sri Paramanada Bharati Swamiji x1
    85  Sri Chakravarthy Sulibele   <-  Sri Chakravarthy Sulibele x116 | Sri Chakravarthy Soolibele x8
-   78  Sri Sudarshana Sharma   <-  Sri Sudarshana Sharma x43 | Sri Sudarshan Sharma x24 | Sri Sudarshanasharma x12 | Veda. Brahma. Sri. Sudarshanasharma x9 | Sudarshan Sharma x5 | Sri SUdarshana Sharma x2 | Veda Brahma Sri Sudarshanasharma x1
+   78  Sri Sudarshana Sharma   <-  Sri Sudarshana Sharma x44 | Sri Sudarshan Sharma x24 | Sri Sudarshanasharma x12 | Veda. Brahma. Sri. Sudarshanasharma x9 | Sudarshan Sharma x5 | Sri SUdarshana Sharma x2 | Veda Brahma Sri Sudarshanasharma x1
    57  Paramapoojya Swami Veereshanandaji Maharaj   <-  Paramapoojya Swami Veereshanandaji Maharaj x53 | Paramapoojya Swami Veereshanandji Maharaj x7 | Swami Veereshanandaji Maharaj x7 | Paramapoojya Veereshanandaji Maharaj x2 | Poojya Swami Veereshanandaji Maharaj x2 | Paramapoojya Swami Veereshanadaji Maharaj x1
    55  Sri Kashyap Naik   <-  Sri Kashyap Naik x64 | Sri Kashyap N Naik x7 | Sri Kahyap Naik x3 | Kashyap N Naik x1 | Sri Kashyap N. Naik x1 | Sri Kashyap n Naik x1
    52  Dr. M. C. Prakash   <-  Dr. M. C. Prakash x33 | Dr M C Prakash x14 | Dr M. C. Prakash x13
