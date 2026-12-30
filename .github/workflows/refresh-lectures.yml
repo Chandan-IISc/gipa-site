@@ -1,12 +1,13 @@
-# FOR LATER: only needed if the site is published on GitHub Pages.
-# Copy this file to .github/workflows/refresh-lectures.yml in the repository, and in the repository open
+# Daily refresh of the Lecture library on GitHub Pages.
+#
+# If a run ever stops with a permission error when it tries to commit, open the repository's
 # Settings > Actions > General > Workflow permissions and choose "Read and write permissions".
-# Keep tools/lectures/ in the repository (the daily job reads and updates its data/ folder).
+# Keep tools/lectures/ in the repository (the job reads and updates its data/ folder).
 #
 # Keeps the Lecture Library up to date with no one lifting a finger.
 #
 # Every morning GitHub starts a small computer, reads the GIPA Live Events channel with yt-dlp,
-# sorts any new videos into the library (tools/fetch_channel.sh), and commits the result. GitHub Pages
+# sorts any new videos into the library (tools/lectures/fetch_channel.sh), and commits the result. GitHub Pages
 # then publishes it. Start it by hand any time: Actions tab > "Refresh lecture library" > Run workflow.
 #
 # It commits when videos were added or removed, and once a week (Mondays) to refresh view counts,
