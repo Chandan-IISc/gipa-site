@@ -57,12 +57,147 @@ window.GIPA = (function () {
   }
   function catLabel(c) { return CATEGORIES[c] || c || "Other"; }
 
-  async function loadEvents() {
-    if (cache) return cache;
-    var res = await fetch("data/events.json", { cache: "no-cache" });
-    if (!res.ok) throw new Error("events.json: HTTP " + res.status);
-    var data = await res.json();
-    var venue = (data.meta && data.meta.default_venue) || "";
+  /* ---------- Where the programmes come from ----------
+     data/config.json may hold "programmes_sheet_csv", the web address of a Google Sheet published as CSV.
+     When it is filled in, the programmes are read from that sheet, so the Institute's staff change them in the sheet
+     (signed in with their Google account) and the site follows, with no files to edit. If the address is empty, or the
+     sheet cannot be read, the programmes in data/events.json are shown instead. See tools/sheet/HOW-TO-UPDATE-PROGRAMMES.md. */
+
+  // A small, strict CSV reader (quotes, commas and line breaks inside cells, Kannada text, optional byte-order mark).
+  function parseCSV(text) {
+    var rows = [], row = [], field = "", q = false, i = 0, c;
+    if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+    for (; i < text.length; i++) {
+      c = text.charAt(i);
+      if (q) {
+        if (c === '"') { if (text.charAt(i + 1) === '"') { field += '"'; i++; } else q = false; }
+        else field += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(field); field = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text.charAt(i + 1) === "\n") i++;
+        row.push(field); field = ""; rows.push(row); row = [];
+      } else field += c;
+    }
+    if (field !== "" || row.length) { row.push(field); rows.push(row); }
+    return rows;
+  }
+
+  var MONTH_NAMES = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  function makeDate(y, m, d) {                       // m is 1-based; null if the day does not exist
+    var t = new Date(y, m - 1, d);
+    return t.getFullYear() === y && t.getMonth() === m - 1 && t.getDate() === d ? toISO(y, m - 1, d) : null;
+  }
+  // 2027-03-15, 15/03/2027, 15.3.2027 and "15 Mar 2027" are accepted. Slashes are read day first, as in India.
+  function cleanDate(v) {
+    var m;
+    v = String(v || "").trim();
+    if ((m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) return makeDate(+m[1], +m[2], +m[3]);
+    if ((m = v.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/))) return makeDate(+m[3], +m[2], +m[1]);
+    if ((m = v.match(/^(\d{1,2})\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})$/)) && MONTH_NAMES[m[2].slice(0, 3).toLowerCase()]) {
+      return makeDate(+m[3], MONTH_NAMES[m[2].slice(0, 3).toLowerCase()], +m[1]);
+    }
+    return null;
+  }
+  // 18:00, 18.00, 6:00 pm and 6.00PM are accepted. "" means no time; null means not understood.
+  function cleanTime(v) {
+    var m;
+    v = String(v || "").trim().toLowerCase().replace(/\./g, ":");
+    if (!v) return "";
+    m = v.match(/^(\d{1,2})(?::(\d{2}))?(?::\d{2})?\s*(am|pm)?$/);
+    if (!m) return null;
+    var h = +m[1], mi = m[2] ? +m[2] : 0;
+    if (m[3] === "pm" && h < 12) h += 12;
+    if (m[3] === "am" && h === 12) h = 0;
+    return h > 23 || mi > 59 ? null : pad(h) + ":" + pad(mi);
+  }
+
+  var SHEET_COLUMNS = {
+    date: "date", start: "start", starttime: "start", end: "end", endtime: "end", title: "title",
+    type: "category", category: "category", series: "series", part: "part", seriespart: "part",
+    day: "day", days: "days", ofdays: "days", totaldays: "days",
+    sponsor: "organiser", endowment: "organiser", sponsorendowment: "organiser", organiser: "organiser", organizer: "organiser",
+    venue: "venue", notes: "notes", note: "notes"
+  };
+
+  // Rows of the sheet -> the same shape as data/events.json. Rows that cannot be used are listed in `problems`.
+  function eventsFromSheet(rows) {
+    var problems = [], events = [], seen = {};
+    if (!rows.length) throw new Error("the sheet is empty");
+    var cols = rows[0].map(function (h) {
+      var k = String(h).toLowerCase().replace(/[^a-z0-9]/g, "");
+      var m = k.match(/^speaker(\d)(role|details|detail|info|about)?$/);
+      if (m) return { sp: +m[1], f: !m[2] ? "name" : m[2] === "role" ? "role" : "info" };
+      return SHEET_COLUMNS[k] ? { f: SHEET_COLUMNS[k] } : null;
+    });
+    if (!cols.some(function (c) { return c && c.f === "date"; }) || !cols.some(function (c) { return c && c.f === "title"; })) {
+      throw new Error("the first row of the sheet must have the headings Date and Title");
+    }
+    rows.slice(1).forEach(function (r, idx) {
+      var n = idx + 2, v = {}, sp = {};
+      cols.forEach(function (c, j) {
+        if (!c) return;
+        var x = String(r[j] == null ? "" : r[j]).trim();
+        if (c.sp) { (sp[c.sp] = sp[c.sp] || {})[c.f] = x; } else v[c.f] = x;
+      });
+      var any = Object.keys(v).some(function (k) { return v[k]; }) || Object.keys(sp).some(function (k) { return sp[k].name; });
+      if (!any) return;                              // a blank row
+      var date = cleanDate(v.date), start = cleanTime(v.start), end = cleanTime(v.end), err = null;
+      if (!date) err = "the date \u201c" + (v.date || "") + "\u201d is missing or not understood (write it as 2027-03-15)";
+      else if (!v.title && !v.series) err = "there is no title";
+      else if (start === null) err = "the start time \u201c" + v.start + "\u201d is not understood (write it as 18:00)";
+      else if (end === null) err = "the end time \u201c" + v.end + "\u201d is not understood (write it as 19:30)";
+      if (err) { problems.push({ row: n, message: err }); return; }
+      seen[date] = (seen[date] || 0) + 1;
+      events.push({
+        id: date + "-" + seen[date], date: date, start: start || "", end: end || "", time_label: "",
+        title: v.title || "", category: v.category || "Other", series: v.series || "",
+        series_part: v.part ? (isNaN(+v.part) ? v.part : +v.part) : null,
+        day: +v.day || 1, days: +v.days || 1,
+        speakers: Object.keys(sp).sort().map(function (k) { return sp[k]; })
+          .filter(function (x) { return x.name; })
+          .map(function (x) { return { name: x.name, role: x.role || "", info: x.info || "" }; }),
+        organiser: v.organiser || "", venue: v.venue || "", notes: v.notes || ""
+      });
+    });
+    return { events: events, problems: problems };
+  }
+
+  async function readConfig() {
+    try {
+      var r = await fetch("data/config.json", { cache: "no-cache" });
+      return r.ok ? await r.json() : {};
+    } catch (e) { return {}; }
+  }
+
+  // opts.csv: read this sheet address instead of the one in data/config.json (used by check-programmes.html).
+  async function loadEvents(opts) {
+    if (cache && !(opts && opts.csv)) return cache;
+    var cfg = await readConfig();
+    var url = (opts && opts.csv) || cfg.programmes_sheet_csv || "";
+    var data = null, sheetError = "";
+    if (url) {
+      try {
+        var sres = await fetch(url, { cache: "no-cache" });
+        if (!sres.ok) throw new Error("HTTP " + sres.status);
+        var text = await sres.text();
+        if (/^\s*</.test(text)) throw new Error("the address does not give the sheet itself (is it published to the web as CSV?)");
+        var parsed = eventsFromSheet(parseCSV(text));
+        if (!parsed.events.length) throw new Error("the sheet has no usable programme rows");
+        data = { meta: { default_venue: cfg.default_venue || "" }, events: parsed.events, source: "sheet", problems: parsed.problems };
+      } catch (err) {
+        sheetError = err.message;
+        if (window.console) console.warn("Programmes sheet not used: " + err.message + ". Showing data/events.json instead.");
+      }
+    }
+    if (!data) {
+      var res = await fetch("data/events.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error("events.json: HTTP " + res.status);
+      data = await res.json();
+      data.source = "file"; data.problems = []; data.sheetError = sheetError; data.sheetUrl = url;
+      if (!(data.meta && data.meta.default_venue) && cfg.default_venue) data.meta = { default_venue: cfg.default_venue };
+    }
+    var venue = (data.meta && data.meta.default_venue) || cfg.default_venue || "";
     data.events.forEach(function (e) {
       e.speakers = e.speakers || [];
       e.venue = e.venue || venue;
@@ -71,7 +206,7 @@ window.GIPA = (function () {
     data.events.sort(function (a, b) {
       return (a.date + (a.start || "")).localeCompare(b.date + (b.start || ""));
     });
-    cache = data;
+    if (!(opts && opts.csv)) cache = data;
     return data;
   }
 
@@ -234,6 +369,7 @@ window.GIPA = (function () {
     WEEKDAYS: WEEKDAYS, MONTHS: MONTHS, CATEGORIES: CATEGORIES,
     esc: esc, pad: pad, toISO: toISO, parseISO: parseISO, todayISO: todayISO,
     fmtLong: fmtLong, fmtShort: fmtShort, fmtTime: fmtTime, catLabel: catLabel,
-    loadEvents: loadEvents, eventCard: eventCard, unique: unique, loadError: loadError
+    loadEvents: loadEvents, eventCard: eventCard, unique: unique, loadError: loadError,
+    parseCSV: parseCSV, eventsFromSheet: eventsFromSheet
   };
 })();

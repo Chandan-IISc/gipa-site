@@ -149,6 +149,14 @@ git add -A && git commit -m "what changed" && git -c credential.helper= -c crede
 
 The daily lecture refresh runs only with `python3 serve.py`; the published copy shows the lectures as of the last push (`tools/lectures/github-workflow.yml` is the template for a daily GitHub job).
 
+## Changing the programmes without touching files (the "admin" route)
+
+The staff keep the programmes in a Google Sheet, signed in with their Google account, and the website reads it
+(`programmes_sheet_csv` in `data/config.json`; empty means "use `data/events.json`"). Step-by-step instructions for the
+staff, with the column list, are in `tools/sheet/HOW-TO-UPDATE-PROGRAMMES.md`; `tools/sheet/GIPA-programmes-sheet.csv` is the current
+172 programmes in the sheet's layout. `check-programmes.html` (not in the menu) shows what the website read from the sheet and which rows it could
+not use. If the sheet cannot be read, the website falls back to `data/events.json`. Lectures need no editing, since the Lecture library follows the YouTube channel.
+
 ## Adding programmes
 
 Everything on Programmes, Calendar and the Home panel comes from **`data/events.json`**. Add an object to the
@@ -205,4 +213,4 @@ verses at present (the ones found on the old site). Add more verses to the list 
 * `_archive/` pages and data from the earlier versions that the new menu no longer uses (Sponsored Events, Foundations
   of Indian Culture, Monthly Journals, E-books, Gallery, and the 2019 sample programmes). Nothing links to them.
 * `tools/import_prog_html.py` converted the old site's 2019 programme page; kept as a reference for the data format.
-* `tools/archive-build/` scripts that built the Journal archive. `tools/lectures/` the scripts, raw data and reports behind the Lecture library. `tools/ebooks/` the script that reads the e-book descriptions from Google Play.
+* `tools/archive-build/` scripts that built the Journal archive. `tools/lectures/` the scripts, raw data and reports behind the Lecture library. `tools/ebooks/` the script that reads the e-book descriptions from Google Play. `tools/sheet/` the programmes sheet: template and instructions.

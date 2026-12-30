@@ -1,10 +1,10 @@
 Categories (videos)
-  485  Sanskrit Sahitya
+  486  Sanskrit Sahitya
            167  Mahakavya
            107  Drama (Nataka)
             93  Kavya, Champu & Prose
             35  Muktaka & Subhashita
-            34  Sanskrit Literature (general)
+            35  Sanskrit Literature (general)
             32  Katha & Story Literature
             16  Khandakavya & Sandesha Kavya
              1  Commentators & Scholars
@@ -23,17 +23,17 @@ Categories (videos)
            318  Bhagavata Purana
            250  Mahabharata
            147  Puranas
- 1155  Vedanta & Philosophy
+ 1159  Vedanta & Philosophy
            415  Upanishads
            230  Advaita Vedanta
            215  Bhagavad Gita
            138  Yoga & Practice
-           110  Bhakti & Gita Traditions
+           114  Bhakti & Gita Traditions
             25  Indian Philosophy (Darshana)
             22  Vedic Literature
-  476  Stotra & Devotion
+  477  Stotra & Devotion
            281  Lalita Sahasranama & Devi
-           195  Stotra Kavya
+           196  Stotra Kavya
    64  Poetics, Grammar & Shastra
             27  Alankara Shastra (Poetics)
             25  Jyotisha & Vastu
