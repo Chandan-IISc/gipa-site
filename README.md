@@ -123,9 +123,13 @@ It lists every lecture on the channel, and a lecture is watched on the page itse
   rewrites the index (a few minutes; the page keeps working meanwhile). If that fails, for example without internet, it tries
   again three hours later. The log is `tools/lectures/out/daily.log`; start the server with `--no-refresh` to switch this off.
   To update at once, run `bash tools/lectures/update.sh`. The first run makes its own copy of yt-dlp in `tools/lectures/.venv`.
-* **If the site is published elsewhere.** The refresh is the one command above, so schedule it where the site lives (cron on a server,
-  for example). For GitHub Pages, `tools/lectures/github-workflow.yml` is a ready-made daily job: copy it to
-  `.github/workflows/refresh-lectures.yml`, and keep `tools/lectures/` in the repository.
+* **On GitHub Pages (switched on 2026-12-30).** `.github/workflows/refresh-lectures.yml` runs every day at 07:10 India time. GitHub starts a small
+  computer, runs `tools/lectures/fetch_channel.sh`, and commits the new index (`Lecture library: N new, …`) to `main` when videos were
+  added or removed, and once a week (Mondays) for the view counts; GitHub Pages then publishes it. The first test run took about six minutes, read the whole channel
+  and added one new video. To run it at once: the repository's Actions tab, "Refresh lecture library", Run workflow. Because the job commits to `main`,
+  run `git pull` before pushing your own changes; if `python3 serve.py` also refreshed the lecture files on your computer,
+  discard those with `git checkout -- data/lectures tools/lectures/data tools/lectures/out` first, since GitHub's copy is the same data.
+  If the site later moves to another host, the refresh is the one command above, so schedule it there (cron on a server, for example).
 * **How the sorting works, and fixing a wrong tag.** Speaker, series, topic and author tags are worked out from the video titles,
   playlists and descriptions by rules (`tools/lectures/taxonomy.py`, `speakers.py`; see `tools/lectures/README.md`). Titles that the channel spells differently from day to day are
   folded into one series (`out/merged_spellings.txt`). What the last update added is in `out/new_videos.txt`, and `out/update_log.txt`
@@ -159,7 +163,7 @@ To publish a change, from this folder (the page is rebuilt a minute or two after
 git add -A && git commit -m "what changed" && git -c credential.helper= -c credential.helper='!gh auth git-credential' push
 ```
 
-The daily lecture refresh runs only with `python3 serve.py`; the published copy shows the lectures as of the last push (`tools/lectures/github-workflow.yml` is the template for a daily GitHub job).
+The Lecture library refreshes itself every day: on GitHub Pages by the job `.github/workflows/refresh-lectures.yml`, and on a computer by `python3 serve.py`.
 
 ## Changing the programmes without touching files (the "admin" route)
 

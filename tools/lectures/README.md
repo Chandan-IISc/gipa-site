@@ -10,7 +10,7 @@ the page reads one file, `data/lectures/lectures-data.json`, and filters it in t
 * **By hand.** `bash tools/lectures/update.sh`. It makes its own yt-dlp in `.venv` the first time. It lists the channel and every
   playlist (a few minutes), fetches details only for videos it has not seen, rebuilds the index, and writes `out/new_videos.txt`
   (what was added) and one line in `out/update_log.txt`.
-* **On a GitHub Pages repository.** `github-workflow.yml` is a daily job; the steps to switch it on are at its top.
+* **On a GitHub Pages repository.** `.github/workflows/refresh-lectures.yml` (at the top of the repository) is the daily job. It is switched on; it commits the refreshed files to `main`.
 * **Without the network.** `python3 tools/lectures/build_index.py` rebuilds from the data already in `data/`.
 
 Safety: if YouTube returns a much shorter listing than last time (a rate limit, bad network), the old data is kept and the update
@@ -57,6 +57,6 @@ by editing a rule, never the JSON.
 | `whats_new.py` | lists the videos added or removed by the last update |
 | `taxonomy.py`, `speakers.py` | the topic, author, text, tag and speaker rules |
 | `explain.py` | shows which rule matched a given title |
-| `github-workflow.yml` | daily job for GitHub Pages (only if the site is published there) |
+| `../../.github/workflows/refresh-lectures.yml` | the daily job on GitHub (runs `fetch_channel.sh` and commits the result) |
 | `data/` | what was read from YouTube; the index is built from it |
 | `out/` | reports from the last update: `new_videos.txt`, `update_log.txt`, `merged_spellings.txt`, `unclassified.txt`, `speakers.txt`, `summary.txt`, `daily.log` |
