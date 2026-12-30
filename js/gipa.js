@@ -215,8 +215,8 @@ window.GIPA = (function () {
   }
 
   /* ---------- Add a programme to the visitor's own calendar ----------
-     "Google" opens Google Calendar's own "new event" page with the details filled in.
-     "Apple / Outlook" downloads a small calendar file, which Apple Calendar, Outlook and most other
+     "Google Calendar" opens Google Calendar's own "new event" page with the details filled in.
+     "Apple Calendar" downloads a small calendar file, which Apple Calendar, Outlook and most other
      calendar programmes open and add. Times are Indian Standard Time. Nothing is sent to any server by us. */
   var ADDRESS = "Bull Temple Road, N. R. Colony, Bengaluru 560 019";
 
@@ -345,9 +345,9 @@ window.GIPA = (function () {
     var by = e.organiser ? '<div class="by">Sponsor / endowment: ' + esc(e.organiser) + "</div>" : "";
     var notes = e.notes ? '<div class="by">' + esc(e.notes) + "</div>" : "";
     var addcal = e.date >= todayISO()
-      ? '<div class="addcal">' + ICON_CAL + '<span>Add to calendar</span>' +
-        '<a href="' + esc(googleUrl(e)) + '" target="_blank" rel="noopener" aria-label="Add to Google Calendar (opens a new tab)">Google</a>' +
-        '<button type="button" data-ics="' + esc(e.id) + '" aria-label="Download a calendar file for Apple Calendar, Outlook and others">Apple / Outlook</button></div>'
+      ? '<div class="addcal"><span class="addcal-label">' + ICON_CAL + 'Add to your calendar</span>' +
+        '<a class="addcal-btn" href="' + esc(googleUrl(e)) + '" target="_blank" rel="noopener" aria-label="Add to Google Calendar (opens a new tab)">Google Calendar</a>' +
+        '<button type="button" class="addcal-btn" data-ics="' + esc(e.id) + '" aria-label="Add to Apple Calendar or Outlook (downloads a calendar file)">Apple Calendar</button></div>'
       : "";
     var link = opts.calendarLink
       ? '<div class="links"><a href="events.html?date=' + e.date + '">See on calendar &rarr;</a></div>'

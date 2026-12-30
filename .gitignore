@@ -8,3 +8,11 @@ __pycache__/
 .venv/
 # One-off build scripts that contain this computer's folder paths
 tools/archive-build/
+
+# Anything dropped loose in the top folder (photos, PDFs, screenshots) stays out until it is placed on purpose
+/*.jpg
+/*.jpeg
+/*.png
+/*.webp
+/*.heic
+/*.pdf
