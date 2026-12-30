@@ -1,4 +1,4 @@
-/* The journal archive: Public Affairs, 1949-1982.
+/* The Archives page, with the journal Public Affairs, 1949-1982.
    One page, five views (Volumes, Articles, Authors, Notes, Search), chosen by the part of the web
    address after the # sign, so every view can be bookmarked and the back button works.
    Data: data/archive/archive.json (issues, authors, articles), data/archive/idx/*.json (word index,
@@ -123,7 +123,7 @@
           "<span class=\"yr-v\">" + (v === w ? "Volume " + v : "Volumes " + v + "\u2013" + w) + "</span></a>";
       }).join("") + "</div>";
     });
-    document.title = "Volumes | Public Affairs journal archive | Gokhale Institute of Public Affairs";
+    document.title = "Volumes | Archives | Gokhale Institute of Public Affairs";
     return html;
   }
   function crumbs(parts) {
@@ -141,7 +141,7 @@
           '<span class="issue-name">' + esc(monthLabel(is.m)) + '</span><span class="issue-meta">Vol. ' + is.vol + ", No. " + is.no + "</span>" +
           '<span class="issue-meta">' + plural(is.arts.length, "article") + "</span></a></li>";
       }).join("") + "</ul>";
-    document.title = y + " | Public Affairs journal archive | Gokhale Institute of Public Affairs";
+    document.title = y + " | Archives | Gokhale Institute of Public Affairs";
     return html;
   }
   function viewIssue(y, m) {
@@ -162,7 +162,7 @@
           (a.note ? ' <span class="badge part">Note</span>' : "") +
           '<span class="c-by">' + a.a.map(function (id) { return D.authors[id] ? esc(D.authors[id].n) : ""; }).join(", ") + "</span></span></a></li>";
       }).join("") + "</ol></div></div>";
-    document.title = issueLabel(is) + " | Public Affairs journal archive | Gokhale Institute of Public Affairs";
+    document.title = issueLabel(is) + " | Archives | Gokhale Institute of Public Affairs";
     return html;
   }
 
@@ -175,7 +175,7 @@
     var L = letter && counts[letter] ? letter : ALPHA.filter(function (x) { return counts[x]; })[0];
     var rows = all.filter(function (a) { return letterOf(a.t) === L; })
       .sort(function (a, b) { return fold(a.t).toLowerCase().replace(/^[^a-z0-9]+/, "") < fold(b.t).toLowerCase().replace(/^[^a-z0-9]+/, "") ? -1 : 1; });
-    document.title = (notes ? "Notes" : "Articles") + " " + L + " | Public Affairs journal archive | Gokhale Institute of Public Affairs";
+    document.title = (notes ? "Notes" : "Articles") + " " + L + " | Archives | Gokhale Institute of Public Affairs";
     return '<p class="lede">' + (notes ? plural(all.length, "note") + " that the journal\u2019s index lists as notes, " : plural(all.length, "article") + " in all, ") +
       "in alphabetical order of title.</p>" + letterBar(kind, ALPHA, L, counts) +
       '<h2 class="list-head">' + (L === "#" ? "Titles beginning with a number" : L) + ' <span class="muted">' + plural(rows.length, "entry", "entries") + "</span></h2>" +
@@ -191,7 +191,7 @@
     var L = letter && counts[letter] ? letter : ALPHA.filter(function (x) { return counts[x]; })[0];
     var rows = list.filter(function (a) { return letterOf(a.s) === L; })
       .sort(function (a, b) { return a.s.localeCompare(b.s, "en"); });
-    document.title = "Authors " + L + " | Public Affairs journal archive | Gokhale Institute of Public Affairs";
+    document.title = "Authors " + L + " | Archives | Gokhale Institute of Public Affairs";
     return '<p class="lede">' + plural(list.length, "author") + ", listed by surname.</p>" + letterBar("authors", ALPHA, L, counts) +
       '<h2 class="list-head">' + (L === "#" ? "Other names" : L) + ' <span class="muted">' + plural(rows.length, "author") + "</span></h2>" +
       '<ul class="author-list">' + rows.map(function (a) {
@@ -202,7 +202,7 @@
     var a = D.authors[id];
     if (!a) return notFound();
     var rows = D.arts.filter(function (x) { return x.a.indexOf(+id) >= 0; });
-    document.title = a.n + " | Public Affairs journal archive | Gokhale Institute of Public Affairs";
+    document.title = a.n + " | Archives | Gokhale Institute of Public Affairs";
     return crumbs([["#authors/" + encodeURIComponent(letterOf(a.s)), "Authors"], [null, esc(a.n)]]) +
       "<h2>" + esc(a.n) + '</h2><p class="muted">' + plural(rows.length, "article") + "</p>" +
       '<ul class="art-list">' + rows.map(artRow).join("") + "</ul>";
@@ -242,7 +242,7 @@
       '<p class="muted small help">&ldquo;Words in the text&rdquo; looks through every page of every issue. End a word with * to include longer forms, for example <em>swaraj*</em>. The scans were read by machine, so a few words are misread; if a search finds nothing, try a shorter word or another spelling.</p>' +
       "</form>" +
       '<div id="ar-results" aria-live="polite"></div>';
-    document.title = "Search | Public Affairs journal archive | Gokhale Institute of Public Affairs";
+    document.title = "Search | Archives | Gokhale Institute of Public Affairs";
     return html;
   }
 

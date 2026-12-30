@@ -23,8 +23,7 @@
     { href: "events.html", label: "Calendar", page: "events" },
     { label: "Resources", href: "resources.html", items: [
       ["resources.html#youtube", "YouTube Channel", "resources", "Search and watch the lectures"],
-      ["resources.html#archives", "Archives", "resources"],
-      ["archive.html", "Journal archive", "archive", "Public Affairs, 1949 to 1982"],
+      ["archive.html", "Archives", "archive", "Public Affairs, 1949 to 1982"],
       ["resources.html#ebooks", "E-books", "resources"],
       ["resources.html#gallery", "Gallery", "resources"]
     ] },
@@ -54,7 +53,7 @@
   var header =
     '<a class="skip-link" href="#main">Skip to content</a>' +
     '<div class="topbar"><div class="container">' +
-    '<span class="topbar-address">Bull Temple Road, N. R. Colony, Bengaluru 560 019</span>' +
+    '<span class="topbar-address">Bull Temple Road, N. R. Colony, Bengaluru 560 004</span>' +
     '<span><a href="tel:+918026613148">080-26613148</a><span class="sep">|</span>' +
     '<a href="#" data-mail="blr.gipa|gmail.com">blr.gipa at gmail.com</a></span></div></div>' +
     '<header class="site-header"><div class="container bar">' +
@@ -80,10 +79,11 @@
     footLinks.map(function (l) { return '<li><a href="' + l[0] + '">' + l[1] + "</a></li>"; }).join("") +
     "</ul></nav>" +
     "<div><h2>Visit and contact</h2><address><strong>Gokhale Institute of Public Affairs</strong><br>" +
-    "Bull Temple Road, N. R. Colony<br>Bengaluru 560 019, Karnataka<br>" +
+    "Bull Temple Road, N. R. Colony<br>Bengaluru 560 004, Karnataka<br>" +
     'Ph: <a href="tel:+918026613148">080-26613148</a><br>' +
     'E-mail: <a href="#" data-mail="blr.gipa|gmail.com">blr.gipa at gmail.com</a></address></div>' +
-    '</div><div class="container foot-bottom"><span>&copy; Gokhale Institute of Public Affairs, Bengaluru</span>' +
+    '</div><div class="container foot-bottom"><div class="foot-credit"><span>&copy; Gokhale Institute of Public Affairs, Bengaluru</span>' +
+    '<span>Developed and maintained by Chandan Jayaram</span></div>' +
     '<span>Contributions are eligible for deduction under Section 80G.</span></div></footer>';
 
   document.body.insertAdjacentHTML("afterbegin", header);

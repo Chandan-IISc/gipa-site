@@ -218,7 +218,7 @@ window.GIPA = (function () {
      "Google Calendar" opens Google Calendar's own "new event" page with the details filled in.
      "Apple Calendar" downloads a small calendar file, which Apple Calendar, Outlook and most other
      calendar programmes open and add. Times are Indian Standard Time. Nothing is sent to any server by us. */
-  var ADDRESS = "Bull Temple Road, N. R. Colony, Bengaluru 560 019";
+  var ADDRESS = "Bull Temple Road, N. R. Colony, Bengaluru 560 004";
 
   function stamp(iso, hhmm) { return iso.replace(/-/g, "") + "T" + hhmm.replace(":", "") + "00"; }
   function addMinutes(iso, hhmm, mins) {           // returns [iso, "HH:MM"] after adding minutes (IST has no daylight saving)

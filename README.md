@@ -25,14 +25,14 @@ Page text is taken word for word from `GIPA Website.docx` (the latest copy is in
 | Activities | `activities.html` | Five tabs: Programmes, Study Circle, Library, Reading Room, The DVG Smaraka Puraskara. Address ends `#programmes`, `#study-circle`, `#library`, `#reading-room`, `#puraskara` |
 | **Programmes** | `programmes.html` | Every programme of the half-year with search and filters (year, month, type, speaker, sponsor or endowment, talk series). Filters are kept in the address bar so a filtered list can be shared |
 | **Calendar** | `events.html` | Monthly calendar and a panel with the programmes of the selected day. Opens on the next month that has programmes if the current month has none. Every programme that has not yet happened has "Add to calendar" links (here, on Programmes and on the Home page): *Google* opens Google Calendar's new-event page filled in, *Apple / Outlook* downloads an `.ics` file (Indian Standard Time). Both are made in the browser by `js/gipa.js`; a programme with no end time is given 90 minutes |
-| Resources | `resources.html` | Four tabs: YouTube Channel, Archives, E-books, Gallery (`#youtube`, `#archives`, `#ebooks`, `#gallery`). The YouTube Channel tab holds the **Lecture library** (below), where the document says "[Include the lecture library here]". The Gallery has four groups: D. V. Gundappa, The Institute, Major Events, Speakers |
-| Resources > Journal archive | `archive.html` | *Public Affairs*, 1949 to 1982, every issue: Volumes (year > issue > articles), Articles A to Z, Authors, Notes and Search. See "Journal archive" below |
-| Contact Us | `contact.html` | Address, phone, e-mail, map link |
+| Resources | `resources.html` | Three tabs: YouTube Channel, E-books, Gallery (`#youtube`, `#ebooks`, `#gallery`). The old `#archives` address now goes to the Archives page. The YouTube Channel tab holds the **Lecture library** (below), where the document says "[Include the lecture library here]". The Gallery has these groups: D. V. Gundappa, Family, Letters and Documents, DVG as a Journalist (five dated sets of journal pages), The Institute, Major Events, Speakers |
+| Resources > Archives | `archive.html` | One page called Archives: the paragraph about the GIPA Archives, then *Public Affairs*, 1949 to 1982, every issue: Volumes (year > issue > articles), Articles A to Z, Authors, Notes and Search. See "Archives" below |
+| Contact Us | `contact.html` | Address (Bengaluru 560 004), phone, e-mail, the Google Maps coordinates (12.9396175, 77.5667682, read from Google's own listing for the Institute) and a "Find us on the map" button that opens that listing |
 | Support Us | `support.html` | Bank details, the UPI "Scan & Pay" QR code (`images/gipa-upi-qr.webp`, made from the bank's PDF in `_source/payment/`; checked to scan) and the 80G note |
 
-Menu, top bar, breadcrumbs, the "On this page" contents list and the footer are written by `js/site.js` (the `NAV`
+Menu, top bar, breadcrumbs, the "On this page" contents list and the footer (with the line "Developed and maintained by Chandan Jayaram" beside the copyright) are written by `js/site.js` (the `NAV`
 list at the top defines the menu). Breadcrumbs: a page that is the whole of its menu group (Resources, Activities) shows
-just "Home / Resources"; a page below a group shows "Home / Resources / Journal archive", and the group's name is a link
+just "Home / Resources"; a page below a group shows "Home / Resources / Archives", and the group's name is a link
 when the group has a page of its own (About opens its first page, Background, and on the Background page itself it is plain text). A page only needs `<body data-page="..." class="has-wm">`, a `page-hero` band and its
 content. The contents list is built from the `h2` headings inside `.reading-layout .prose`, and is left out when a
 page has fewer than three.
@@ -67,8 +67,20 @@ page has fewer than three.
   and the Gallery (all of them, with Back and Next arrows in the enlarged view).
 * To add a photograph to the Gallery: make a large and a thumbnail copy, then copy one `<figure>` block in the matching group of
   `resources.html` and change the file names and caption. The page `js/gallery.js` needs no change.
+* **More photographs (December 2026).** The Drive folder *More Photographs* (36 pictures and one PDF) is in `images/dvg/`, a large
+  copy (`NAME.webp`, at most 2000 px) and a thumbnail (`NAME-t.webp`) of each. The originals stay out of the site (they were large scans).
+  The five loose portraits, the album photograph and the scans of papers were cropped to their contents; the pages of *Karnataka*,
+  *The Karnataka*, *The Dynamics of Society* and *Public Affairs* were taken from photographs of bound volumes, so the coloured
+  strip down one side was trimmed and the paper grain lightly smoothed to keep the files small. Captions of the papers are the
+  file names that came with them ("Mizra" corrected to "Mirza"); captions of the journal pages are read from the printed headings
+  and dates. Groups that must be read in order (Family, Letters and Documents; DVG as a Journalist) use `class="gallery rows"`,
+  which lays the pictures out row by row; the other groups flow down columns. The enlarged view has an "Open full size" link,
+  because a newspaper page is too small to read inside the frame.
 
-## Journal archive (`archive.html`)
+## Archives (`archive.html`)
+
+The page used to be two things, a short Archives tab on Resources and a separate Journal archive page; they are now this one page, and
+the menu has a single entry, Resources > Archives. `resources.html#archives` redirects here so old links still work.
 
 The old site's journal pages (`volumes.php`, `articles.php`, `authors.php`, `notes.php`, `search.php`) were copied, not linked:
 216 issues of *Public Affairs* (1949 to 1982), their lists of articles, notes and authors, and the scans themselves.

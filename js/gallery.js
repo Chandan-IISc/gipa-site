@@ -9,6 +9,7 @@
   var cap = box.querySelector("p");
   var prev = box.querySelector(".prev");
   var next = box.querySelector(".next");
+  var full = box.querySelector(".full");
   var list = [];
   var idx = 0;
   var opener = null;
@@ -18,6 +19,7 @@
     var b = list[idx];
     var c = b.getAttribute("data-caption") || "";
     img.src = b.getAttribute("data-full");
+    if (full) full.href = b.getAttribute("data-full");
     img.alt = b.getAttribute("data-alt") || c;
     cap.textContent = c;
     cap.hidden = !c;
