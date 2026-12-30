@@ -79,6 +79,105 @@ window.GIPA = (function () {
     return list.filter(function (v, i) { return v && list.indexOf(v) === i; });
   }
 
+  /* ---------- Add a programme to the visitor's own calendar ----------
+     "Google" opens Google Calendar's own "new event" page with the details filled in.
+     "Apple / Outlook" downloads a small calendar file, which Apple Calendar, Outlook and most other
+     calendar programmes open and add. Times are Indian Standard Time. Nothing is sent to any server by us. */
+  var ADDRESS = "Bull Temple Road, N. R. Colony, Bengaluru 560 019";
+
+  function stamp(iso, hhmm) { return iso.replace(/-/g, "") + "T" + hhmm.replace(":", "") + "00"; }
+  function addMinutes(iso, hhmm, mins) {           // returns [iso, "HH:MM"] after adding minutes (IST has no daylight saving)
+    var d = parseISO(iso);
+    var p = hhmm.split(":");
+    d.setHours(+p[0], +p[1] + mins, 0, 0);
+    return [toISO(d.getFullYear(), d.getMonth(), d.getDate()), pad(d.getHours()) + ":" + pad(d.getMinutes())];
+  }
+  function calTitle(e) {
+    var t = e.title || e.series || "";
+    return e.days > 1 && e.day ? t + " (Day " + e.day + " of " + e.days + ")" : t;
+  }
+  function calPlace(e) {
+    return (e.venue ? e.venue + ", " : "") + "Gokhale Institute of Public Affairs, " + ADDRESS;
+  }
+  function calDetails(e) {
+    var lines = [];
+    e.speakers.forEach(function (s) {
+      lines.push(s.name + (s.info ? " (" + s.info + ")" : "") + (s.role ? " - " + s.role : ""));
+    });
+    if (e.organiser) lines.push("Sponsor / endowment: " + e.organiser);
+    if (e.notes) lines.push(e.notes);
+    lines.push("");
+    lines.push("Gokhale Institute of Public Affairs");
+    lines.push(new URL("events.html?date=" + e.date, window.location.href).href);
+    return lines.join("\n");
+  }
+  function calTimes(e) {                              // [start stamp, end stamp] or null for a programme with no time
+    if (!e.start) return null;
+    var end = e.end ? [e.date, e.end] : addMinutes(e.date, e.start, 90);
+    if (end[0] === e.date && end[1] <= e.start) end = addMinutes(e.date, e.start, 90);
+    return [stamp(e.date, e.start), stamp(end[0], end[1])];
+  }
+  function googleUrl(e) {
+    var t = calTimes(e);
+    var dates = t ? t[0] + "/" + t[1] : e.date.replace(/-/g, "") + "/" + addMinutes(e.date, "00:00", 24 * 60)[0].replace(/-/g, "");
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent(calTitle(e)) +
+      "&dates=" + dates + (t ? "&ctz=Asia/Kolkata" : "") +
+      "&details=" + encodeURIComponent(calDetails(e)) +
+      "&location=" + encodeURIComponent(calPlace(e));
+  }
+
+  // Calendar files are text with CRLF line ends, lines folded at 75 bytes, and , ; \ escaped.
+  function icsEscape(v) {
+    return String(v).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  }
+  function icsFold(line) {
+    var enc = new TextEncoder(), out = [], cur = "", bytes = 0, limit = 75;
+    Array.from(line).forEach(function (ch) {
+      var n = enc.encode(ch).length;
+      if (bytes + n > limit) { out.push(cur); cur = " "; bytes = 1; limit = 75; }
+      cur += ch; bytes += n;
+    });
+    out.push(cur);
+    return out.join("\r\n");
+  }
+  function icsFile(e) {
+    var t = calTimes(e);
+    var now = new Date();
+    var utc = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + "T" +
+      pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + pad(now.getUTCSeconds()) + "Z";
+    var when = t
+      ? ["DTSTART;TZID=Asia/Kolkata:" + t[0], "DTEND;TZID=Asia/Kolkata:" + t[1]]
+      : ["DTSTART;VALUE=DATE:" + e.date.replace(/-/g, ""), "DTEND;VALUE=DATE:" + addMinutes(e.date, "00:00", 24 * 60)[0].replace(/-/g, "")];
+    var lines = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Gokhale Institute of Public Affairs//Programmes//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+      "BEGIN:VTIMEZONE", "TZID:Asia/Kolkata", "BEGIN:STANDARD", "DTSTART:19700101T000000", "TZOFFSETFROM:+0530", "TZOFFSETTO:+0530", "TZNAME:IST", "END:STANDARD", "END:VTIMEZONE",
+      "BEGIN:VEVENT", "UID:" + e.id + "@gipa-programmes", "DTSTAMP:" + utc
+    ].concat(when, [
+      "SUMMARY:" + icsEscape(calTitle(e)),
+      "DESCRIPTION:" + icsEscape(calDetails(e)),
+      "LOCATION:" + icsEscape(calPlace(e)),
+      "END:VEVENT", "END:VCALENDAR"
+    ]);
+    return lines.map(icsFold).join("\r\n") + "\r\n";
+  }
+  function downloadIcs(e) {
+    var blob = new Blob([icsFile(e)], { type: "text/calendar;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "gipa-" + e.id + ".ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-ics]");
+    if (!b || !cache) return;
+    var e = cache.events.filter(function (x) { return x.id === b.getAttribute("data-ics"); })[0];
+    if (e) downloadIcs(e);
+  });
+
+  var ICON_CAL = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M12 13v4M10 15h4"/></svg>';
+
   var ICON_CLOCK = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
   var ICON_PIN = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 
@@ -110,6 +209,11 @@ window.GIPA = (function () {
     if (e.venue) meta.push("<span>" + ICON_PIN + esc(e.venue) + "</span>");
     var by = e.organiser ? '<div class="by">Sponsor / endowment: ' + esc(e.organiser) + "</div>" : "";
     var notes = e.notes ? '<div class="by">' + esc(e.notes) + "</div>" : "";
+    var addcal = e.date >= todayISO()
+      ? '<div class="addcal">' + ICON_CAL + '<span>Add to calendar</span>' +
+        '<a href="' + esc(googleUrl(e)) + '" target="_blank" rel="noopener" aria-label="Add to Google Calendar (opens a new tab)">Google</a>' +
+        '<button type="button" data-ics="' + esc(e.id) + '" aria-label="Download a calendar file for Apple Calendar, Outlook and others">Apple / Outlook</button></div>'
+      : "";
     var link = opts.calendarLink
       ? '<div class="links"><a href="events.html?date=' + e.date + '">See on calendar &rarr;</a></div>'
       : "";
@@ -117,7 +221,7 @@ window.GIPA = (function () {
       '<div class="event-body"><div class="event-top"><span class="badge">' + esc(catLabel(e.category)) + "</span>" + part + "</div>" +
       "<h3>" + esc(title) + "</h3>" + people +
       (meta.length ? '<div class="meta">' + meta.join("") + "</div>" : "") +
-      by + notes + link + "</div></article>";
+      by + notes + addcal + link + "</div></article>";
   }
 
   function loadError(target, err) {

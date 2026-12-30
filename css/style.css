@@ -843,3 +843,20 @@ body.lp-open { overflow: hidden; }
   .book-more { position: absolute; top: 0.35rem; right: 0.2rem; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; padding: 0; border: 1.5px solid var(--maroon); border-radius: 50%; background: transparent; font: italic 600 1rem/1 var(--font-head); color: var(--maroon); cursor: pointer; }
   .book-more[aria-expanded="true"] { background: var(--maroon); color: #fff; }
 }
+
+/* ---------- Benedictory verses (background.html): Sanskrit in Devanagari with the English beneath ---------- */
+.verses { margin: 1.4rem 0 0.5rem; }
+.verse { text-align: left; margin: 0 0 1.5rem; padding: 1.3rem 1.5rem 1.2rem; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--maroon); border-radius: var(--radius-sm); }
+.verse .sa { margin: 0 0 1rem; font-family: "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", "Noto Serif Devanagari", "Noto Sans Devanagari", "Mukta", serif; font-size: 1.2rem; line-height: 2; color: var(--maroon-deep); }
+.verse .sa span { display: block; padding-left: 1.2rem; text-indent: -1.2rem; }
+.verse .sa span:nth-child(even) { padding-left: 3.2rem; }
+.verse .en { margin: 0; padding-top: 0.9rem; border-top: 1px solid var(--line); font-size: 0.98rem; line-height: 1.75; color: var(--muted); }
+@media (max-width: 560px) { .verse { padding: 1.1rem 1rem; } .verse .sa { font-size: 1.1rem; } .verse .sa span:nth-child(even) { padding-left: 2.2rem; } }
+
+/* ---------- Add to calendar (inside each programme card, js/gipa.js) ---------- */
+.event .addcal { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; margin-top: 0.7rem; font-size: 0.93rem; color: var(--muted); }
+.event .addcal .i { font-size: 1.05rem; color: var(--cat); margin-right: -0.55rem; }
+.event .addcal span { font-weight: 600; }
+.event .addcal a, .event .addcal button { font: inherit; font-weight: 600; color: var(--maroon); background: none; border: 0; padding: 0.1rem 0; cursor: pointer; text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+.event .addcal a:hover, .event .addcal button:hover { border-bottom-color: var(--maroon); }
+.event .addcal a:focus-visible, .event .addcal button:focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; border-radius: 2px; }
