@@ -26,7 +26,7 @@ Page text is taken word for word from `GIPA Website.docx` (the latest copy is in
 | **Programmes** | `programmes.html` | Every programme of the half-year with search and filters (year, month, type, speaker, sponsor or endowment, talk series). Filters are kept in the address bar so a filtered list can be shared |
 | **Calendar** | `events.html` | Monthly calendar and a panel with the programmes of the selected day. Opens on the next month that has programmes if the current month has none. Every programme that has not yet happened has "Add to calendar" links (here, on Programmes and on the Home page): *Google* opens Google Calendar's new-event page filled in, *Apple / Outlook* downloads an `.ics` file (Indian Standard Time). Both are made in the browser by `js/gipa.js`; a programme with no end time is given 90 minutes |
 | Resources | `resources.html` | Three tabs: YouTube Channel, E-books, Gallery (`#youtube`, `#ebooks`, `#gallery`). The old `#archives` address now goes to the Archives page. The YouTube Channel tab holds the **Lecture library** (below), where the document says "[Include the lecture library here]". The Gallery has these groups: D. V. Gundappa, Family, Letters and Documents, DVG as a Journalist (five dated sets of journal pages), The Institute, Major Events, Speakers |
-| Resources > Archives | `archive.html` | One page called Archives: the paragraph about the GIPA Archives, then *Public Affairs*, 1949 to 1982, every issue: Volumes (year > issue > articles), Articles A to Z, Authors, Notes and Search. See "Archives" below |
+| Resources > Archives | `archive.html` | One page called Archives: the paragraph about the GIPA Archives, a row of four collection cards, then *Public Affairs*, 1949 to 1982, every issue: Volumes (year > issue > articles), Articles A to Z, Authors, Notes and Search. The other three cards open *The Indian Review of Reviews* (1921 to 1927), *The Karnataka* (1914 to 1916) and *All About Mysore*. See "Archives" below |
 | Contact Us | `contact.html` | Address (Bengaluru 560 004), phone, e-mail, the Google Maps coordinates (12.9396175, 77.5667682, read from Google's own listing for the Institute) and a "Find us on the map" button that opens that listing |
 | Support Us | `support.html` | Bank details, the UPI "Scan & Pay" QR code (`images/gipa-upi-qr.webp`, made from the bank's PDF in `_source/payment/`; checked to scan) and the 80G note |
 
@@ -103,6 +103,42 @@ The old site's journal pages (`volumes.php`, `articles.php`, `authors.php`, `not
 * **Notes** are the 1,946 articles the old site listed under Notes; every one of them is also an article.
 * **1952 and 1966** appear in the old site's list of years but have no issues behind them there, so they are not shown.
 * **Size.** The PDFs are about 350 MB in all. If the site is ever put on a host with a small quota, the PDFs are the part to move.
+
+### The other collections (added 2026-12-31)
+
+Four cards at the top of the Archives page switch between *Public Affairs* (everything above, unchanged) and three more collections of
+D. V. Gundappa's publications. They are laid out exactly like Public Affairs: a title, a short introduction, a counts line, tabs, then
+volume tiles, a grid of issue covers, an issue page with its contents, A to Z lists, authors and a search form (same CSS classes). **No file
+sizes are shown for these collections**, only numbers of pages. The address after `#` chooses the view; `js/collections.js` does this and
+`js/archive.js` only skips addresses that start with `#c/`.
+
+| Collection | Tabs | Addresses |
+|---|---|---|
+| The Indian Review of Reviews, 1921 to 1927 (28 issues, 389 articles) | Volumes, Articles, Authors, Notes, Search | `#c/review-of-reviews`, `.../volumes/1925`, `.../volumes/1925/1925-07`, `.../articles/D`, `.../authors/id/<name>`, `.../notes`, `.../search?t=..&a=..&f=..&u=..` |
+| The Karnataka, 1914 to 1916 (47 English issues, 13 Kannada) | Editions, Search | `#c/karnataka`, `.../volumes/english`, `.../volumes/english/1915-12-04`, `.../search?q=december+1915&e=english` |
+| All About Mysore (20 chapters) | Chapters, Search | `#c/all-about-mysore`, `.../search?t=education` |
+
+* **What a PDF is.** Journal: one article, or one run of short items (Notes and Comments, Progress of the World ...), shown with a "Short items"
+  badge; "items inside" lists each short piece and opens the PDF at its page. Newspaper: one complete issue (the Kannada issues are page images,
+  no searchable text). Book: the front matter, each chapter (plates kept inside it) and the advertisements.
+* **Files.** `archive/collections/<collection>/...`, 487 PDFs, about 204 MB, with plain lowercase file names, plus 89 cover pictures in
+  `archive/collections/<collection>/covers/*.webp` (360 x 540, the first page of the issue; for the journal, the first page that carries the
+  masthead). Every PDF carries an invisible text layer (browser Find works inside it); the OCR is machine-made and not proofread, and rougher
+  on the newspaper than on the books.
+* **Data.** `data/archive/collections.json` (about 93 KB), loaded only when one of these collections is opened: collections > volumes
+  (`id`, `label`, `title`, `sub`, `vol`, `vs`, `tag`, `front`, `back`, `issues`) > issues (`id`, `label`, `short`, `no`, `month`, `y`, `m`, `cover`, `ci`
+  the item the cover came from, `items`) > items (`t` title, `a` author as shown, `as` sort name, `s` section, `p` printed pages, `p1` first
+  printed page, `n` pages, `f` file, `g` run of short items, `m` front or back matter, `note`, `i` items inside as
+  `[title, printed page, page in the PDF]`). There are no sizes in it. The journal has no whole-issue PDF, so its issue page has no
+  "Read the issue" button.
+* **Search.** By title, author and year (journal), by date or number and edition (newspaper), by chapter or heading (book). There is no
+  full-text search across these collections yet; *Public Affairs* still has its own. Each form says so.
+* **Authors.** Only 20 of the journal's 389 articles have an author in the data (13 names), so the Authors tab is short. The names are
+  merged in `AUTHORS` in `publish_site.py`.
+* **How it was made.** The slicing, OCR and `publish_site.py` live in `Documents/Review of Reviews/_pipeline/` (see the README there).
+  `python3 -I publish_site.py <this folder>` copies the PDFs in, makes the covers and rewrites `collections.json`. The scripts are not in this repository.
+* **Size.** The site is now about 600 MB (the limit for a GitHub Pages site is 1 GB), so there is room for about one more collection this size.
+* **Public Affairs** still shows a file size under the cover on its issue pages; it was left as it was.
 
 ## Lecture library (Resources > YouTube Channel)
 

@@ -423,6 +423,7 @@
   /* ---------- router ---------- */
   function route() {
     if (!D) return;
+    if (/^#c(\/|$)/.test(location.hash)) return;     // another collection (js/collections.js) is showing
     var h = location.hash.replace(/^#/, ""), q = "", qi = h.indexOf("?");
     if (qi >= 0) { q = h.slice(qi + 1); h = h.slice(0, qi); }
     var parts = h.split("/").filter(Boolean).map(function (s) { try { return decodeURIComponent(s); } catch (e) { return s; } });

@@ -10,11 +10,19 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/site.js" defer></script>
   <script src="js/archive.js" defer></script>
+  <script src="js/collections.js" defer></script>
 </head>
 <body data-page="archive" class="has-wm">
 <div class="page-hero"><div class="container"><h1>Archives</h1>
 <p>The GIPA Archives preserve high-resolution digital scans of rare journals, periodicals, letters, manuscripts and books. Alongside D. V. Gundappa’s own publications—such as <em>The Karnataka</em>, <em>Indian Review of Reviews</em> and <em>Public Affairs</em>—the collection houses historic periodicals including <em>The Mysore Times</em>, <em>Vrittanta Patrike</em>, <em>Prabuddha Karnataka</em> and <em>Jivana</em>.</p></div></div>
 <main class="container">
+<nav class="coll-cards" id="ar-collections" aria-label="Collections">
+<a class="coll-card" data-c="pa" href="#volumes" aria-current="page"><span class="cc-t">Public Affairs</span><span class="cc-y">1949 to 1982</span><span class="cc-k">The Institute&rsquo;s monthly journal</span></a>
+<a class="coll-card" data-c="review-of-reviews" href="#c/review-of-reviews"><span class="cc-t">The Indian Review of Reviews</span><span class="cc-y">1921 to 1927</span><span class="cc-k">A journal, in three volumes</span></a>
+<a class="coll-card" data-c="karnataka" href="#c/karnataka"><span class="cc-t">The Karnataka</span><span class="cc-y">1914 to 1916</span><span class="cc-k">A bi-weekly newspaper</span></a>
+<a class="coll-card" data-c="all-about-mysore" href="#c/all-about-mysore"><span class="cc-t">All About Mysore</span><span class="cc-y">A handbook</span><span class="cc-k">By D. V. Gundappa, chapter by chapter</span></a>
+</nav>
+<section id="pa">
 <h2 class="ar-title">Public Affairs, 1949 to 1982</h2>
 <p class="ar-intro">The monthly journal of the Gokhale Institute of Public Affairs. Every issue is here to read, and can be searched by title, author or the words on its pages.</p>
 <p class="muted small" id="ar-counts"></p>
@@ -27,6 +35,15 @@
 </nav>
 <div id="ar-view" aria-live="polite"><p class="muted">Loading the archive&hellip;</p></div>
 <noscript><p>This archive needs JavaScript to browse and search.</p></noscript>
+</section>
+<section id="col" hidden>
+<h2 class="ar-title" id="col-title"></h2>
+<p class="ar-intro" id="col-intro"></p>
+<p class="muted small" id="col-counts"></p>
+<nav class="tablist" id="col-tabs" aria-label="Collection"></nav>
+<div id="col-view" aria-live="polite"><p class="muted">Loading the archive&hellip;</p></div>
+<noscript><p>This archive needs JavaScript to browse and search.</p></noscript>
+</section>
 </main>
 </body>
 </html>
